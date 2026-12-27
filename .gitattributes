@@ -1,0 +1,14 @@
+# 技能包 sha256 依赖文件字节：统一用 LF，避免 Windows 的 CRLF 造成哈希不一致
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.zip binary
+*.apk binary
