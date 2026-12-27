@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://delightful-marzipan-86e849.netlify.app/spec/catalog.schema.json",
-  "title": "AI 学习手账技能目录 learn-skill-catalog/v1",
+  "title": "拾阶学习技能目录 learn-skill-catalog/v1",
   "description": "catalog.json 由 scripts/build-catalog.mjs 从 skills/ + meta/ 生成，作者不要手改。",
   "type": "object",
   "additionalProperties": false,

@@ -1,7 +1,7 @@
-# AI 学习手账 · 技能平台（v2.0 收尾版）
+# 拾阶学习 · 技能平台（v2.1 收尾版）
 
 免费学习平台的**平台侧**：技能目录、创作器、规范、校验、CI、投稿与仓库治理。  
-手机 App：**v30.3.0**（BYOK 自带 Key、在线目录、粘贴/安装码/链接、sha256、minAppVersion）。
+手机 App：**v31.0.0**（BYOK 自带 Key、在线目录、粘贴/安装码/链接、sha256、minAppVersion）。
 
 > 当前线上：https://delightful-marzipan-86e849.netlify.app/  
 > 这一版把可提前做的电脑端工作都做完了：**8 个技能、创作器、规范、CI、Issue/PR 模板、MIT、部署配置、线上检查脚本**。  
@@ -19,7 +19,7 @@
 │  ├─ skills/                 ← 8 个技能包（7 官方 + 1 示例）
 │  ├─ meta/                   ← 标签/排序 + updatedAt
 │  └─ catalog.json            ← 由 build-catalog 生成（含 sha256），不要手改
-├─ spec/                      ← 契约、JSON Schema、16 个 fixtures、App v30.3 运行时快照
+├─ spec/                      ← 契约、JSON Schema、16 个 fixtures、App v31.0 运行时快照
 ├─ scripts/
 │  ├─ build-catalog.mjs       ← skills + meta → catalog（含 sha256）
 │  ├─ validate.mjs            ← 目录/包/哈希/权限/版本校验
@@ -79,7 +79,7 @@ CI 自动跑前三项（`.github/workflows/validate.yml`）；Node 18+，无需 
 
 ## 安装链路
 
-- 在线目录：App v30.3 → AI 助手 → 技能库 → 在线目录 → `https://.../catalog.json`；
+- 在线目录：App v31.0 → AI 助手 → 技能库 → 在线目录 → `https://.../catalog.json`；
 - 安装链接 / 复制码 / 文件；在线安装会校验 `sha256`；
 - 同 id 再导入 = 更新；最多 6 个；写「本周任务」前确认；不执行代码。
 

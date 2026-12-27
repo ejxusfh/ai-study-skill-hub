@@ -1,4 +1,4 @@
-/* AI 学习手账 · 静态技能目录
+/* 拾阶学习 · 静态技能目录
  * 只读取同目录下的 catalog.json，纯静态；不登录、不收集数据、不加载第三方脚本。
  * 技能包只用于下载和详情展示，页面不执行技能里的任何内容。
  */
@@ -516,7 +516,7 @@
     var name = skill.name || skill.id;
     var link = installLink(skill);
     return [
-      '在 AI 学习手账中安装「' + name + '」（' + (skill.author || '未署名') + ' · v' + (skill.version || '1.0.0') + '）：',
+      '在 拾阶学习中安装「' + name + '」（' + (skill.author || '未署名') + ' · v' + (skill.version || '1.0.0') + '）：',
       link ? ('1. 复制安装链接：' + link) : '1. 复制技能包链接',
       '2. 打开 App → AI 助手 → 🧩 技能库 → 我的技能',
       '3. 粘贴链接 → 点「安装」',

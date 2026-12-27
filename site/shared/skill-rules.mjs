@@ -1,4 +1,4 @@
-/* AI 学习手账 · 技能规则（浏览器 creator 与 Node 校验脚本共用）
+/* 拾阶学习 · 技能规则（浏览器 creator 与 Node 校验脚本共用）
  * 与 App v29.5 的 skills_runtime.js validateSkill 保持同一套限制。
  * 纯 ESM，无依赖，不执行技能内容。 */
 

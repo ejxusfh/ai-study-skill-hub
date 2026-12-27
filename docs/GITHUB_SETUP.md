@@ -6,10 +6,10 @@
 ## 1. 建仓库并推送
 
 ```bash
-cd AI学习手账_电脑端最终收尾包
+cd 拾阶学习_技能平台_v2.1
 git init
 git add .
-git commit -m "init: AI 学习手账技能平台 v2.0（8 个官方技能 + 创作器 + CI）"
+git commit -m "init: 拾阶学习技能平台 v2.1（8 个官方技能 + 创作器 + CI）"
 git branch -M main
 git remote add origin https://github.com/<你的账号>/<仓库名>.git
 git push -u origin main
