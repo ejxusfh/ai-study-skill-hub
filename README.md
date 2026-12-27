@@ -58,7 +58,7 @@ AI学习手账_电脑端发布工具包/
 4. 打开 `/creator/` 看创作器是否正常。
 
 当前线上站点由 Netlify 手动部署，地址不变：<https://delightful-marzipan-86e849.netlify.app/>。  
-仓库根目录的 `site/` 是唯一站点源；不要直接把仓库根目录部署到线上（否则 `/creator/` 和 `catalog.json` 路径会变）。
+仓库根目录的 `site/` 是唯一站点源；不要直接把仓库根目录部署到线上（否则 `/creator/` 和 `catalog.json` 路径会变）。完整部署与验证步骤见 [docs/DEPLOY.md](docs/DEPLOY.md)。
 
 本地预览：
 
