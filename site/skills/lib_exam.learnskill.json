@@ -1,0 +1,27 @@
+{
+  "format": "learnskill-package/v1",
+  "exportedAt": 0,
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "lib_exam",
+    "name": "考试复盘",
+    "icon": "📊",
+    "version": "1.0.0",
+    "author": "官方",
+    "description": "根据考试档案和错题，分析丢分原因，给出下一次考试的 3 条改进动作。",
+    "sockets": [
+      "exams",
+      "records"
+    ],
+    "inputs": [
+      {
+        "id": "exam",
+        "label": "哪次考试（可空）",
+        "type": "text",
+        "placeholder": "如 高数期中 / 最近一次"
+      }
+    ],
+    "systemPrompt": "你是冷静的考试复盘教练；只根据给出的数据，不编造分数或原因。",
+    "prompt": "【我的考试档案与错题】{{data}}\n【我想复盘】{{inputs}}\n请先列出 2-3 个最可能的丢分原因（按影响排序），再给 3 条下一次考试前能做的具体动作。不要编造数据。"
+  }
+}

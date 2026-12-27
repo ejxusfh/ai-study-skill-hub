@@ -323,6 +323,7 @@
       var tab = ev.target.closest ? ev.target.closest('[data-cs-tab]') : null;
       if (tab) { mgrTab = tab.getAttribute('data-cs-tab') || 'library'; renderManager(); return; }
       if (ev.target.closest && ev.target.closest('#csInstallBtn')) { installFromField(); return; }
+      if (ev.target.closest && ev.target.closest('#csPaste')) { if (window.__learnPasteInto) window.__learnPasteInto('csInstallText'); return; }
       if (ev.target.closest && ev.target.closest('#csCatLoad')) { loadCatalog(); return; }
       var ci = ev.target.closest ? ev.target.closest('[data-cs-cat-install]') : null;
       if (ci) { installRemote(ci.getAttribute('data-cs-cat-install') || ''); return; }
@@ -381,7 +382,7 @@
       body += '</details>';
     } else if (mgrTab === 'mine') {
       body += '<label class="cs-lab">粘贴安装链接 / 技能码 / JSON<textarea id="csInstallText" class="cs-input" placeholder="别人发来的链接、LSK1: 技能码、或 JSON 都行" style="min-height:60px"></textarea></label>';
-      body += '<div class="cs-actions"><button class="cs-btn sm" id="csInstallBtn" type="button">安装</button><button class="cs-btn ghost sm" id="csPickFile" type="button">从文件…</button><span class="cs-hint" style="margin:0">链接要能直接下载技能包</span></div>';
+      body += '<div class="cs-actions"><button class="cs-btn sm" id="csInstallBtn" type="button">安装</button><button class="cs-btn ghost sm" id="csPaste" type="button">📋 粘贴</button><button class="cs-btn ghost sm" id="csPickFile" type="button">从文件…</button><span class="cs-hint" style="margin:0">链接要能直接下载技能包</span></div>';
       body += '<div class="cs-hint">' + (list.length ? '已安装 ' + list.length + '/6 个；点「复制码」发给别人，对方粘贴即可。' : '还没有技能；先去「技能库」选一个，或粘贴别人的技能码。') + '</div>';
       list.forEach(function (s) {
         var on = isEnabled(s.id);

@@ -79,6 +79,66 @@
       "sha256": "d2e51c530a00f160577c595070ff50dfc252810d91b7bff26a06c2660a6986cd"
     },
     {
+      "id": "lib_explain",
+      "name": "知识点讲解",
+      "icon": "🧠",
+      "version": "1.0.0",
+      "author": "官方",
+      "description": "选一个知识点，用大白话讲清楚，配 1 个贴近错题的例子和 1 道自测题。",
+      "readonly": true,
+      "sockets": [
+        "knowledge",
+        "records"
+      ],
+      "package": "skills/lib_explain.learnskill.json",
+      "tags": [
+        "知识点",
+        "讲解",
+        "自测"
+      ],
+      "sha256": "96dcd23ae922200752ddb97c1cadfefeada962ba30f295744eee54329e5e4874"
+    },
+    {
+      "id": "lib_exam",
+      "name": "考试复盘",
+      "icon": "📊",
+      "version": "1.0.0",
+      "author": "官方",
+      "description": "根据考试档案和错题，分析丢分原因，给出下一次考试的 3 条改进动作。",
+      "readonly": true,
+      "sockets": [
+        "exams",
+        "records"
+      ],
+      "package": "skills/lib_exam.learnskill.json",
+      "tags": [
+        "考试",
+        "复盘",
+        "提分"
+      ],
+      "sha256": "54392dd91fb949d7201af2f0df9355b6a79ac1d92593c3fc4d2ad39f1cd629d2"
+    },
+    {
+      "id": "lib_variant",
+      "name": "变式题练习",
+      "icon": "🧩",
+      "version": "1.0.0",
+      "author": "官方",
+      "description": "从我的错题/知识点出发，出几道同类型变式题，并附答案与关键步骤。",
+      "readonly": true,
+      "sockets": [
+        "records",
+        "knowledge"
+      ],
+      "package": "skills/lib_variant.learnskill.json",
+      "tags": [
+        "错题",
+        "变式",
+        "练习"
+      ],
+      "sha256": "e8b10881959c01bb0161e42591af5c80f311e2fd495795849f5d38bbf88a921c"
+    },
+    {
       "id": "example_week_plan",
       "name": "示例：我的周计划",
       "icon": "🗓️",

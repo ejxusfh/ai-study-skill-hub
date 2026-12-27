@@ -1,0 +1,37 @@
+{
+  "format": "learnskill-package/v1",
+  "exportedAt": 0,
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "lib_variant",
+    "name": "变式题练习",
+    "icon": "🧩",
+    "version": "1.0.0",
+    "author": "官方",
+    "description": "从我的错题/知识点出发，出几道同类型变式题，并附答案与关键步骤。",
+    "sockets": [
+      "records",
+      "knowledge"
+    ],
+    "inputs": [
+      {
+        "id": "subject",
+        "label": "科目",
+        "type": "select",
+        "options": "subjects"
+      },
+      {
+        "id": "count",
+        "label": "出几道",
+        "type": "select",
+        "options": [
+          "3 道",
+          "5 道"
+        ],
+        "default": "3 道"
+      }
+    ],
+    "systemPrompt": "你是出题老师；只围绕给出的错题/知识点出题，不编造不存在的考点。",
+    "prompt": "【我的错题与知识点】{{data}}\n【科目与数量】{{inputs}}\n请出同类型变式题，先给题目，再给答案和关键步骤；题目由易到难，不要超出我的错题范围。"
+  }
+}

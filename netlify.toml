@@ -1,0 +1,9 @@
+# 如果把这个仓库接到 Netlify：发布目录就是 site/
+# 当前站点也可以继续用拖拽 site/ 文件夹部署；两者都带 CORS。
+[build]
+  publish = "site"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"

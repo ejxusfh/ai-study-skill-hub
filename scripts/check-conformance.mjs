@@ -28,7 +28,7 @@ function same(a, b) { return JSON.stringify(canon(a)) === JSON.stringify(canon(b
 // 载入 App 运行时快照（最小 DOM 桩，只为调用 validateSkill / sha256）
 const code = fs.readFileSync(runtimeFile, 'utf8');
 const ctx = {
-  window: { __learnAppVersion: '30.0.0' },
+  window: { __learnAppVersion: '30.3.0' },
   document: { addEventListener() { }, getElementById() { return null; }, querySelectorAll() { return []; }, createElement() { return { style: {} }; } },
   localStorage: { getItem() { return null; }, setItem() { } },
   navigator: {}, console, setTimeout, clearTimeout,
@@ -72,4 +72,4 @@ if (errors.length) {
   console.error('✗ 双端一致性检查失败：\n' + errors.map((e) => '  • ' + e).join('\n'));
   process.exit(1);
 }
-console.log('✓ 双端一致性通过：' + checked + ' 个 fixtures（平台规则 vs App v30.0 运行时），SHA-256 5 组向量一致');
+console.log('✓ 双端一致性通过：' + checked + ' 个 fixtures（平台规则 vs App v30.3 运行时），SHA-256 5 组向量一致');

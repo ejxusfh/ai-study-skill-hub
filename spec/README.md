@@ -10,7 +10,7 @@
 | `package.schema.json` | `learnskill-package/v1` 技能包 |
 | `catalog.schema.json` | `learn-skill-catalog/v1` 目录 |
 | `fixtures/` | 合法/非法样例；双端一致性测试用 |
-| `app-runtime/skills_runtime.js` | App v30.0 运行时快照；App 改了要同步更新 |
+| `app-runtime/skills_runtime.js` | App v30.3 运行时快照；App 改了要同步更新 |
 | `CHANGELOG.md` | 规范变化 |
 
 ## 版本与兼容

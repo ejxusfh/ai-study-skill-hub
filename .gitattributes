@@ -1,4 +1,4 @@
-# 技能包 sha256 依赖文件字节：统一用 LF，避免 Windows 的 CRLF 造成哈希不一致
+# Skill package sha256 depends on exact file bytes: force LF on Windows checkouts.
 * text=auto eol=lf
 
 *.png binary
@@ -12,3 +12,4 @@
 *.ttf binary
 *.zip binary
 *.apk binary
+*.aab binary
