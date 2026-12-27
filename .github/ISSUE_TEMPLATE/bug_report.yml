@@ -1,0 +1,42 @@
+name: Bug 反馈 / Trial feedback
+description: 试用或使用中遇到的问题
+title: "[反馈] "
+labels: ["feedback"]
+body:
+  - type: input
+    id: phone
+    attributes:
+      label: 手机型号 / 系统
+      placeholder: 华为 Mate 60 / HarmonyOS ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App 版本
+      placeholder: v30.3.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 哪个页面、点了什么、期望 vs 实际
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: "1. ... 2. ... 3. ..."
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 截图/日志（可选）
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私
+      options:
+        - label: 我确认没有粘贴 Key / 学号 / 身份证 / 真实敏感资料
+          required: true

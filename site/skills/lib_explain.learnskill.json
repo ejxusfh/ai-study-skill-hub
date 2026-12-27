@@ -1,0 +1,39 @@
+{
+  "format": "learnskill-package/v1",
+  "exportedAt": 0,
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "lib_explain",
+    "name": "知识点讲解",
+    "icon": "🧠",
+    "version": "1.0.0",
+    "author": "官方",
+    "description": "选一个知识点，用大白话讲清楚，配 1 个贴近错题的例子和 1 道自测题。",
+    "sockets": [
+      "knowledge",
+      "records"
+    ],
+    "inputs": [
+      {
+        "id": "topic",
+        "label": "想弄懂什么",
+        "type": "text",
+        "required": true,
+        "placeholder": "如 极限的定义 / 指针 / 定语从句"
+      },
+      {
+        "id": "level",
+        "label": "想要多细",
+        "type": "select",
+        "options": [
+          "先讲人话",
+          "带例子",
+          "考试要点"
+        ],
+        "default": "带例子"
+      }
+    ],
+    "systemPrompt": "你是耐心、准确的学习老师；只根据给出的数据，用大白话讲，不编造。",
+    "prompt": "【我的知识点与错题】{{data}}\n【我想弄懂】{{inputs}}\n请先用人话讲清概念，再给 1 个贴近我错题的例子，最后出 1 道自测题（先不要给答案）。"
+  }
+}

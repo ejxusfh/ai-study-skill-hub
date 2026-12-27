@@ -1,20 +1,20 @@
-# 安装包与签名材料
+# Installation packages and signing material
 *.apk
+*.apk.*
 *.aab
 *.p12
 *.pfx
 *.jks
 *.keystore
+*.idsig
 signer.key
+.reapk/
 
-# 凭证与本地配置
+# Credentials and deployment tokens
 .env
 .env.*
-!.env.example
 *.local.json
 local-secrets*
-
-# 部署 / 认领 / API 令牌
 netlify-claim*
 .netlify/
 .netlify-drop*
@@ -22,13 +22,13 @@ drop-token*
 netlify-pat*
 .netlify-token*
 
-# 个人数据与备份
+# Personal data and backups
 backup/
 exports/
 *.backup.json
 localStorage*.json
 
-# 工具与系统文件
+# Tooling and OS files
 node_modules/
 dist/
 build/
@@ -36,7 +36,8 @@ build/
 .vscode/
 .DS_Store
 Thumbs.db
+_headers.bak
 
-# 临时文件
+# Temporary files
 *.tmp
 *.log
