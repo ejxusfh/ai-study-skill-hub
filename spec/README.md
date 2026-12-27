@@ -1,4 +1,4 @@
-# 契约（Spec）：AI 学习手账技能 v1
+# 契约（Spec）：拾阶学习技能 v1
 
 这个目录是**唯一规范**。App（`skills_runtime.js`）和平台（`site/shared/skill-rules.mjs`）都要通过同一批 fixtures。
 

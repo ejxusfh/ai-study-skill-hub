@@ -312,7 +312,7 @@ function bind() {
   $('btn-install').addEventListener('click', async () => {
     if (!state.last) return;
     const s = state.last.skill;
-    const text = '在 AI 学习手账中安装「' + s.name + '」：\n1. 打开 App → AI 助手 → 🧩 技能库 → 我的技能\n2. 粘贴安装码（或安装链接）→ 点「安装」\n3. 同一个 id 再导入即更新；最多 6 个技能';
+    const text = '在 拾阶学习中安装「' + s.name + '」：\n1. 打开 App → AI 助手 → 🧩 技能库 → 我的技能\n2. 粘贴安装码（或安装链接）→ 点「安装」\n3. 同一个 id 再导入即更新；最多 6 个技能';
     const ok = await copyText(text);
     toast(ok ? '已复制安装说明' : '复制失败');
   });

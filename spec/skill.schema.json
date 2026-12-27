@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://delightful-marzipan-86e849.netlify.app/spec/skill.schema.json",
-  "title": "AI 学习手账技能 learn-skill/v1",
+  "title": "拾阶学习技能 learn-skill/v1",
   "description": "声明式技能：只声明权限与提示词，不执行代码。规范见 spec/README.md。",
   "type": "object",
   "additionalProperties": false,

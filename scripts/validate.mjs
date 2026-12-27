@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* AI 学习手账 · 技能目录校验
+/* 拾阶学习 · 技能目录校验
  * 用法：
  *   node scripts/validate.mjs --root site
  *   node scripts/validate.mjs path/to/file.learnskill.json [...]

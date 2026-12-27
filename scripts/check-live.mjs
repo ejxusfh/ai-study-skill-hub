@@ -17,7 +17,7 @@ function get(path, withOrigin) {
   return new Promise((resolve, reject) => {
     const u = new URL(base + path + (path.includes('?') ? '&' : '?') + 'v=' + Date.now());
     if (u.protocol !== 'https:') return reject(new Error('只支持 https'));
-    const headers = { 'User-Agent': 'ai-study-skill-hub-live-check' };
+    const headers = { 'User-Agent': 'shijie-learning-live-check' };
     if (withOrigin) headers.Origin = origin;
     const req = https.get(u, { headers, timeout: 25000 }, (res) => {
       const chunks = [];
