@@ -1,0 +1,29 @@
+{
+  "name": "官方错题诊断",
+  "expect": "valid",
+  "note": "线上官方包原样；只读",
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "lib_diag",
+    "name": "错题诊断",
+    "icon": "🩺",
+    "version": "1.0.0",
+    "description": "从错题和考试里找出最该先解决的 2-3 个问题，再给 3 条今天能做的动作。",
+    "sockets": [
+      "records",
+      "exams"
+    ],
+    "inputs": [
+      {
+        "id": "focus",
+        "label": "想重点看什么",
+        "type": "text",
+        "placeholder": "如 极限 / 线代 / 计算",
+        "default": ""
+      }
+    ],
+    "systemPrompt": "你是学习诊断教练，只根据给出的数据说话，不编造。",
+    "prompt": "【我的错题与考试】{{data}}\n【我想重点看】{{inputs}}\n请用 2-3 条指出我最该先解决的问题，再给 3 条今天能做的具体动作；每条一句话，不要空话。",
+    "author": "官方"
+  }
+}

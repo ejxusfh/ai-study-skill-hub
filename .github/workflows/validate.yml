@@ -1,0 +1,21 @@
+name: validate-skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Spec + fixtures + App runtime conformance
+        run: node scripts/check-conformance.mjs
+      - name: catalog.json is generated & up to date
+        run: node scripts/build-catalog.mjs --check
+      - name: Validate catalog, packages, sha256
+        run: node scripts/validate.mjs --root site

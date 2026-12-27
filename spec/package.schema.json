@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delightful-marzipan-86e849.netlify.app/spec/package.schema.json",
+  "title": "AI 学习手账技能包 learnskill-package/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "skill"],
+  "properties": {
+    "format": { "const": "learnskill-package/v1" },
+    "exportedAt": { "type": "integer", "minimum": 0 },
+    "skill": { "$ref": "skill.schema.json" }
+  }
+}

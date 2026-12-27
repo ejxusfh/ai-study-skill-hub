@@ -1,0 +1,14 @@
+{
+  "name": "socket-without-write",
+  "expect": "invalid",
+  "note": "有写 socket 但没 write",
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "bad_demo",
+    "name": "坏例子",
+    "prompt": "测试",
+    "sockets": [
+      "write.weekTasks"
+    ]
+  }
+}

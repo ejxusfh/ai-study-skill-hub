@@ -1,0 +1,11 @@
+{
+  "name": "只读纯输入最小技能",
+  "expect": "valid",
+  "note": "只有必填字段",
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "my_min",
+    "name": "最小技能",
+    "prompt": "请给 3 条建议：{{inputs}}"
+  }
+}

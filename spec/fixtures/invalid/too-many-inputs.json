@@ -1,0 +1,34 @@
+{
+  "name": "too-many-inputs",
+  "expect": "invalid",
+  "note": "超过 6 个输入",
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "bad_demo",
+    "name": "坏例子",
+    "prompt": "测试",
+    "inputs": [
+      {
+        "label": "a"
+      },
+      {
+        "label": "a"
+      },
+      {
+        "label": "a"
+      },
+      {
+        "label": "a"
+      },
+      {
+        "label": "a"
+      },
+      {
+        "label": "a"
+      },
+      {
+        "label": "a"
+      }
+    ]
+  }
+}

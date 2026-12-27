@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delightful-marzipan-86e849.netlify.app/spec/skill.schema.json",
+  "title": "AI 学习手账技能 learn-skill/v1",
+  "description": "声明式技能：只声明权限与提示词，不执行代码。规范见 spec/README.md。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "name", "prompt"],
+  "properties": {
+    "schema": { "const": "learn-skill/v1" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{2,40}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "icon": { "type": "string", "maxLength": 6 },
+    "version": { "type": "string", "maxLength": 20 },
+    "author": { "type": "string", "maxLength": 30 },
+    "description": { "type": "string", "maxLength": 200 },
+    "sockets": {
+      "type": "array",
+      "uniqueItems": true,
+      "default": [],
+      "items": { "enum": ["records", "exams", "knowledge", "plans", "write.weekTasks"] }
+    },
+    "write": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target"],
+          "properties": { "target": { "const": "weekTasks" } }
+        }
+      ]
+    },
+    "inputs": {
+      "type": "array",
+      "maxItems": 6,
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,20}$" },
+          "label": { "type": "string", "maxLength": 20 },
+          "type": { "enum": ["text", "textarea", "select"] },
+          "placeholder": { "type": "string", "maxLength": 60 },
+          "default": { "type": "string", "maxLength": 120 },
+          "required": { "type": "boolean" },
+          "options": {
+            "oneOf": [
+              { "const": "subjects" },
+              { "type": "array", "maxItems": 20, "items": { "type": "string" } }
+            ]
+          }
+        }
+      }
+    },
+    "systemPrompt": { "type": "string", "maxLength": 4000 },
+    "prompt": { "type": "string", "minLength": 1, "maxLength": 8000 },
+    "minAppVersion": {
+      "type": "string",
+      "pattern": "^(\\d+\\.\\d+(\\.\\d+)?)?$",
+      "maxLength": 20,
+      "description": "最低 App 版本；空字符串表示不限制。当前 App 版本见 App 设置/关于。"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "required": ["write"], "properties": { "write": { "type": "object" } } },
+      "then": { "properties": { "sockets": { "contains": { "const": "write.weekTasks" } } } }
+    },
+    {
+      "if": { "properties": { "sockets": { "contains": { "const": "write.weekTasks" } } }, "required": ["sockets"] },
+      "then": { "required": ["write"], "properties": { "write": { "type": "object" } } }
+    }
+  ]
+}

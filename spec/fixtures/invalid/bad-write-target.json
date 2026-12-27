@@ -1,0 +1,17 @@
+{
+  "name": "bad-write-target",
+  "expect": "invalid",
+  "note": "写入目标不支持",
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "bad_demo",
+    "name": "坏例子",
+    "prompt": "测试",
+    "sockets": [
+      "write.weekTasks"
+    ],
+    "write": {
+      "target": "records"
+    }
+  }
+}

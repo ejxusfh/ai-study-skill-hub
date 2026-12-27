@@ -1,0 +1,11 @@
+{
+  "name": "missing-prompt",
+  "expect": "invalid",
+  "note": "缺 prompt",
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "bad_demo",
+    "name": "坏例子",
+    "prompt": ""
+  }
+}

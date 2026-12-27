@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2b49c7">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>写技能 · AI 学习手账</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="creator.css">
+</head>
+<body class="creator-page">
+  <header class="site-header creator-header">
+    <div class="wrap">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">✍️</span>
+        <div>
+          <p class="eyebrow">AI 学习手账 · 技能平台</p>
+          <h1>写技能</h1>
+        </div>
+      </div>
+      <p class="lead">填表就能生成一个技能包；不写代码、不执行代码。生成后下载文件或复制安装码，给别人安装。</p>
+      <div class="header-actions">
+        <a class="btn btn-light" href="../">← 回到技能目录</a>
+        <a class="btn btn-light" href="../#install">安装说明</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap creator-main">
+    <section class="creator-card">
+      <h2>先选一个模板</h2>
+      <div class="template-row" id="templates">
+        <button class="btn btn-ghost btn-sm" type="button" data-template="diag">错题诊断</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-template="today">今日行动</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-template="english">英语句子检查</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-template="error">报错解释</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-template="weekplan">写入周计划</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-template="blank">空白</button>
+      </div>
+      <p class="creator-note">模板只是起点，所有字段都能改。注意：技能只能读取声明过的数据；写「本周任务」会在 App 里让用户确认。</p>
+    </section>
+
+    <section class="creator-card">
+      <h2>1. 基本信息</h2>
+      <div class="form-grid">
+        <label>技能 ID（英文/数字/_/-，2–40 位）<input id="c-id" type="text" value="my_skill" maxlength="40" placeholder="如 my_diag"></label>
+        <label>名称<input id="c-name" type="text" value="我的错题诊断" maxlength="40" placeholder="如 我的错题诊断"></label>
+        <label>图标（emoji）<input id="c-icon" type="text" value="🧩" maxlength="6"></label>
+        <label>版本<input id="c-version" type="text" value="1.0.0" maxlength="20"></label>
+        <label>作者<input id="c-author" type="text" value="社区作者" maxlength="30"></label>
+        <label>标签（逗号分隔）<input id="c-tags" type="text" value="错题,复盘" placeholder="如 错题,复盘"></label>
+        <label>最低 App 版本（可选）<input id="c-min" type="text" value="" placeholder="如 30.0.0；留空不限制"></label>
+      </div>
+      <label class="full">简介（一句话）<input id="c-desc" type="text" value="根据我的错题给一个复习建议" maxlength="200"></label>
+    </section>
+
+    <section class="creator-card">
+      <h2>2. 权限</h2>
+      <p class="creator-note">不勾选 = 只读、不读本机数据；勾选后才读取对应数据。写「本周任务」必须同时勾选下面的写入权限。</p>
+      <div class="perm-grid">
+        <label class="check"><input id="perm-records" type="checkbox" checked> 读错题记录</label>
+        <label class="check"><input id="perm-exams" type="checkbox" checked> 读考试档案</label>
+        <label class="check"><input id="perm-knowledge" type="checkbox"> 读知识点</label>
+        <label class="check"><input id="perm-plans" type="checkbox"> 读计划与本周任务</label>
+        <label class="check check-write"><input id="perm-write" type="checkbox"> 写本周任务（用户会确认）</label>
+      </div>
+    </section>
+
+    <section class="creator-card">
+      <h2>3. 输入项</h2>
+      <p class="creator-note">最多 6 个；可以一个都不填。下拉选择的选项可以填 <code>subjects</code>（用 App 的科目）或逗号分隔的固定选项。</p>
+      <div id="inputs"></div>
+      <button class="btn btn-ghost btn-sm" type="button" id="add-input">＋ 添加输入项</button>
+    </section>
+
+    <section class="creator-card">
+      <h2>4. 提示词</h2>
+      <p class="creator-note">提示词里可以用 <code>{{data}}</code> 插入本机数据，用 <code>{{inputs}}</code> 插入用户填的输入。不写也会自动附在末尾。只根据真实数据回答，不要编造。</p>
+      <label class="full">系统提示（可选）<textarea id="c-system" rows="3" maxlength="4000">你是学习教练，只根据给出的数据回答，不要编造。</textarea></label>
+      <label class="full">用户提示（必填）<textarea id="c-prompt" rows="5" maxlength="8000">【我的错题数据】{{data}}
+【我的输入】{{inputs}}
+请给 3 条今天能执行的小建议，每条一句话。</textarea></label>
+    </section>
+
+    <section class="creator-card">
+      <h2>5. 生成 &amp; 安装</h2>
+      <label class="full">站点地址（生成安装链接用；一般就是当前网站）<input id="c-base" type="text" placeholder="https://你的域名"></label>
+      <div id="status" class="creator-status" role="status" aria-live="polite">正在检查…</div>
+      <div id="errors" class="creator-errors" hidden></div>
+      <div class="creator-actions">
+        <button class="btn btn-primary" type="button" id="btn-download" disabled>⬇ 下载 .learnskill.json</button>
+        <button class="btn btn-primary" type="button" id="btn-code" disabled>复制安装码</button>
+        <button class="btn btn-ghost" type="button" id="btn-link" disabled>复制安装链接</button>
+        <button class="btn btn-ghost" type="button" id="btn-catalog" disabled>复制 meta 标签</button>
+        <button class="btn btn-ghost" type="button" id="btn-install" disabled>复制安装说明</button>
+      </div>
+      <div class="preview-block">
+        <h3>安装链接</h3>
+        <pre id="link-preview" class="preview"></pre>
+        <p class="creator-note">把下载的 <code>技能名.learnskill.json</code> 放到 <code>site/skills/</code>；标签写进 <code>site/meta/技能id.json</code>；然后运行 <code>node scripts/build-catalog.mjs --write</code>，<b>不要手改 catalog.json</b>。目录、sha256 由构建脚本生成。</p>
+      </div>
+      <details class="preview-details">
+        <summary>技能包 JSON（.learnskill.json）</summary>
+        <pre id="preview" class="preview"></pre>
+      </details>
+      <details class="preview-details">
+        <summary>meta 文件（site/meta/&lt;id&gt;.json，标签/排序）</summary>
+        <pre id="catalog-preview" class="preview"></pre>
+      </details>
+    </section>
+
+    <section class="creator-card">
+      <h2>别人怎么安装</h2>
+      <ol class="steps">
+        <li><span class="step-num">1</span><div><strong>复制安装码</strong><p>把 <code>LSK1:...</code> 发给对方（微信/QQ 都行）。</p></div></li>
+        <li><span class="step-num">2</span><div><strong>打开 App</strong><p>AI 学习手账 → AI 助手 → 🧩 技能库 → 我的技能。</p></div></li>
+        <li><span class="step-num">3</span><div><strong>粘贴并安装</strong><p>粘贴到安装框 → 点「安装」。同一个 id 再导入就是更新。</p></div></li>
+      </ol>
+      <p class="creator-note">也可以下载技能包发给对方，用「从文件…」安装；或部署到网站后复制安装链接。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p class="privacy">本站不登录、不收集数据、不加载第三方脚本；技能只声明权限，不执行任意代码。</p></div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="creator.js"></script>
+</body>
+</html>

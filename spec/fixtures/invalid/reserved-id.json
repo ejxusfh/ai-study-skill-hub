@@ -1,0 +1,11 @@
+{
+  "name": "reserved-id",
+  "expect": "invalid",
+  "note": "内置保留 id",
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "sprint",
+    "name": "坏例子",
+    "prompt": "测试"
+  }
+}

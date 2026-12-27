@@ -1,0 +1,11 @@
+{
+  "name": "bad-id",
+  "expect": "invalid",
+  "note": "id 太短",
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "x",
+    "name": "坏例子",
+    "prompt": "测试"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "bad-socket",
+  "expect": "invalid",
+  "note": "未知权限",
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "bad_demo",
+    "name": "坏例子",
+    "prompt": "测试",
+    "sockets": [
+      "hack"
+    ]
+  }
+}

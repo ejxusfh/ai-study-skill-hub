@@ -1,0 +1,33 @@
+{
+  "format": "learnskill-package/v1",
+  "exportedAt": 1798366800000,
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "example_week_plan",
+    "name": "示例：我的周计划",
+    "icon": "🗓️",
+    "version": "1.0.0",
+    "author": "平台示例",
+    "description": "根据错题写一份本周任务（写入前确认）。",
+    "sockets": [
+      "records",
+      "exams",
+      "knowledge",
+      "write.weekTasks"
+    ],
+    "write": {
+      "target": "weekTasks"
+    },
+    "inputs": [
+      {
+        "label": "给自己几天",
+        "type": "text",
+        "placeholder": "如 5",
+        "default": "5"
+      }
+    ],
+    "systemPrompt": "你是学习教练，只根据给出的数据排计划，不要编造。",
+    "prompt": "【错题与考试数据】{{data}}\n【输入】{{inputs}}\n请排一份可执行的本周任务，每天 2 条以内。",
+    "minAppVersion": "30.0.0"
+  }
+}

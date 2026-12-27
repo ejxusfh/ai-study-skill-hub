@@ -1,0 +1,12 @@
+{
+  "name": "bad-min-version",
+  "expect": "invalid",
+  "note": "minAppVersion 格式错误",
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "bad_demo",
+    "name": "坏例子",
+    "prompt": "测试",
+    "minAppVersion": "30"
+  }
+}

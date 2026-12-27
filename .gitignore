@@ -1,4 +1,4 @@
-# 个人安装包与签名材料
+# 安装包与签名材料
 *.apk
 *.aab
 *.p12
@@ -14,7 +14,15 @@ signer.key
 *.local.json
 local-secrets*
 
-# 个人数据 / 备份 / localStorage 导出
+# 部署 / 认领 / API 令牌
+netlify-claim*
+.netlify/
+.netlify-drop*
+drop-token*
+netlify-pat*
+.netlify-token*
+
+# 个人数据与备份
 backup/
 exports/
 *.backup.json
@@ -28,12 +36,6 @@ build/
 .vscode/
 .DS_Store
 Thumbs.db
-
-# 部署 / 认领令牌
-netlify-claim*
-.netlify/
-.netlify-drop*
-drop-token*
 
 # 临时文件
 *.tmp
