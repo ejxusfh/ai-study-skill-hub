@@ -1,0 +1,25 @@
+{
+  "format": "learnskill-package/v1",
+  "exportedAt": 0,
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "lib_english",
+    "name": "英语句子检查",
+    "icon": "✍️",
+    "version": "1.0.0",
+    "description": "输入一句英文，检查语法、给出修改和更自然的说法。",
+    "sockets": [],
+    "inputs": [
+      {
+        "id": "sentence",
+        "label": "英文句子",
+        "type": "textarea",
+        "required": true,
+        "placeholder": "粘贴一句你写的英文"
+      }
+    ],
+    "systemPrompt": "你是耐心、准确的英语老师，用中文解释。",
+    "prompt": "检查下面句子的语法和表达：先给改好的版本，再用中文说 2-3 个问题，最后给 1 个更自然的说法。\n句子：{{inputs}}",
+    "author": "官方"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "learnskill-package/v1",
+  "exportedAt": 0,
+  "skill": {
+    "schema": "learn-skill/v1",
+    "id": "lib_error",
+    "name": "报错解释",
+    "icon": "🐞",
+    "version": "1.0.0",
+    "description": "输入 Java/Python 报错或一小段代码，让它用人话解释并给最小修改。",
+    "sockets": [],
+    "inputs": [
+      {
+        "id": "detail",
+        "label": "报错或代码",
+        "type": "textarea",
+        "required": true,
+        "placeholder": "粘贴报错信息或代码"
+      }
+    ],
+    "systemPrompt": "你是编程入门老师，用大白话解释，不要假设我不知道。",
+    "prompt": "下面是我学 Java/Python 时的报错或代码：\n{{inputs}}\n请先用大白话解释发生了什么，再给最小修改，最后说怎么验证修好了。",
+    "author": "官方"
+  }
+}

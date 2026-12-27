@@ -1,0 +1,40 @@
+# 个人安装包与签名材料
+*.apk
+*.aab
+*.p12
+*.pfx
+*.jks
+*.keystore
+signer.key
+
+# 凭证与本地配置
+.env
+.env.*
+!.env.example
+*.local.json
+local-secrets*
+
+# 个人数据 / 备份 / localStorage 导出
+backup/
+exports/
+*.backup.json
+localStorage*.json
+
+# 工具与系统文件
+node_modules/
+dist/
+build/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 部署 / 认领令牌
+netlify-claim*
+.netlify/
+.netlify-drop*
+drop-token*
+
+# 临时文件
+*.tmp
+*.log
